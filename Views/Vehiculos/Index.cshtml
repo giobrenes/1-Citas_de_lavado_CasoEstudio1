@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Vehículos";
+}
+<div class="d-flex justify-content-between align-items-center mb-3 mt-3">
+    <h3>Vehículos</h3>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#mdlVehiculo" id="btnNuevo">Nuevo</button>
+</div>
+<table id="tblVehiculos" class="display" style="width:100%">
+    <thead>
+        <tr><th>Placa</th><th>Marca</th><th>Modelo</th><th>Año</th><th>Cliente</th><th>Acciones</th></tr>
+    </thead>
+</table>
+
+<div class="modal fade" id="mdlVehiculo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form id="frmVehiculo" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Vehículo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="Id" />
+                <div class="mb-2"><label class="form-label">Placa</label><input class="form-control" id="Placa" required maxlength="15" /></div>
+                <div class="mb-2"><label class="form-label">Marca</label><input class="form-control" id="Marca" required maxlength="30" /></div>
+                <div class="mb-2"><label class="form-label">Modelo</label><input class="form-control" id="Modelo" required maxlength="40" /></div>
+                <div class="mb-2"><label class="form-label">Año</label><input type="number" class="form-control" id="Anio" min="1950" max="2100" required /></div>
+                <div class="mb-2"><label class="form-label">Cliente</label><select id="ClienteId" class="form-select" required></select></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cerrar</button>
+                <button class="btn btn-success" type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/vehiculos.js"></script>
+}

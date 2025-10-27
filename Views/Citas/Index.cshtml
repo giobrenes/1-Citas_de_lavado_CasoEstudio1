@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "Citas";
+}
+
+<style>
+    /* Fila deshabilitada (cancelada o concluida) */
+    .cita-off {
+        background-color: #f3f4f6 !important;
+        color: #6c757d !important;
+    }
+
+        .cita-off .btn {
+            pointer-events: none !important;
+            opacity: .5 !important;
+        }
+            /* botón Editar SIEMPRE habilitado */
+            .cita-off .btn.btn-edit {
+                pointer-events: auto !important;
+                opacity: 1 !important;
+            }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-3 mt-3">
+    <h3>Citas</h3>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#mdlCita" id="btnNueva">Nueva</button>
+</div>
+
+<table id="tblCitas" class="display" style="width:100%">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Placa</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Notas</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+</table>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlCita" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form id="frmCita" class="modal-content" novalidate>
+            <div class="modal-header">
+                <h5 class="modal-title">Cita</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="Id" />
+
+                <div class="mb-2">
+                    <label class="form-label">Cliente</label>
+                    <select class="form-select" id="ClienteId" required></select>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Vehículo</label>
+                    <select class="form-select" id="VehiculoId" required></select>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Fecha y hora</label>
+                    <input type="datetime-local" class="form-control" id="Fecha" required />
+                    <div class="form-text">Debe ser mayor o igual al momento actual.</div>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Estado</label>
+                    <!-- 0: Ingresada, 1: Cancelada, 2: Concluida -->
+                    <select class="form-select" id="Estado">
+                        <option value="0">Ingresada</option>
+                        <option value="1">Cancelada</option>
+                        <option value="2">Concluida</option>
+                    </select>
+                    <div class="form-text">En “Nueva” queda como Ingresada. Al editar puedes cambiarlo.</div>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Notas</label>
+                    <textarea class="form-control" id="Notas" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cerrar</button>
+                <button class="btn btn-success" type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/citas.js"></script>
+}

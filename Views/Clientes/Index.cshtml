@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 mt-3">
+    <h3>Clientes</h3>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#mdlCliente" id="btnNuevo">Nuevo</button>
+</div>
+
+<table id="tblClientes" class="display" style="width:100%">
+    <thead>
+        <tr>
+            <th>Identificación</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Edad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+</table>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlCliente" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <!-- novalidate: desactiva los popups nativos del navegador -->
+        <form id="frmCliente" class="modal-content" novalidate>
+            <div class="modal-header">
+                <h5 class="modal-title">Cliente</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <input type="hidden" id="Id" />
+
+                <div class="mb-2">
+                    <label class="form-label">Identificación (cédula)</label>
+                    <input class="form-control"
+                           id="Identificacion"
+                           inputmode="numeric"
+                           autocomplete="off"
+                           maxlength="11"
+                           required />
+                    <div class="form-text">
+                        Formato aceptado de 9 dígitos : N-NNNN-NNNN
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Nombre</label>
+                    <input class="form-control" id="Nombre" required maxlength="60" />
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Apellido</label>
+                    <input class="form-control" id="Apellido" required maxlength="60" />
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Edad</label>
+                    <!-- sin min/max para evitar burbuja del navegador; se valida con SweetAlert en JS -->
+                    <input type="number" id="Edad" class="form-control" required step="1" inputmode="numeric" />
+                    <div class="form-text">Debe ser mayor de edad (Mayor de 18 años).</div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cerrar</button>
+                <button class="btn btn-success" type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/clientes.js"></script>
+}
